@@ -1,0 +1,50 @@
+<style>
+  table, th, td {
+    border: 1px solid black;
+    border-collapse: collapse;
+  }
+  th, td {
+    padding: 5px;
+    text-align: center;
+  }
+  a {
+    display: block;
+  }
+
+  .posts-container {
+    width: 80%;
+    margin: auto;
+    text-align: center;
+  }
+
+  table {
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+</style>
+
+<div class="posts-container">
+  <p style="color: green"><%= notice %></p>
+  
+  <% content_for :title, "Posts" %>
+
+  <h1>Posts</h1>
+  <table>
+    <tr>
+      <th>Description</th>
+      <th>Actions</th>
+    </tr>
+    <% @posts.each do |post| %>
+      <tr>
+        <td>
+          <%= post.description %>
+        </td>
+        <td>
+          <%= link_to "Show this post", post %>
+        </td>
+      </tr>
+    <% end %>
+  </table>
+  <%= link_to "New post", new_post_path %>
+</div>
